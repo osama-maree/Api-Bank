@@ -43,7 +43,7 @@ export const signin = async (req, res, next) => {
       if (!isAdmin && !user.confirmEmail) {
         next(new Error("please confirmEmail", { cause: 400 }));
       } else {
-        const match = bcrypt.compare(password, user.password);
+        const match = await bcrypt.compare(password, user.password);
         if (!match) {
           next(new Error("invalid account", { cause: 400 }));
         } else {
